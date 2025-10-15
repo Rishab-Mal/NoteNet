@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ note.title }}</h2>
+<p>{{ note.content }}</p>
+
+{% if note.pdf %}
+<p>Attachment: <a href="{{ url_for('download_file', filename=note.pdf) }}">{{ note.pdf }}</a></p>
+{% endif %}
+
+<a href="{{ url_for('index') }}">Back to Home</a>
+{% endblock %}
